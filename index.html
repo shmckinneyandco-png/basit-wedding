@@ -541,7 +541,7 @@ body.opened #next,body.opened #music{visibility:visible}
 
   /* -------- guest links --------
      The Invite Studio makes links ending in #i-<code>: the UTF-8 text "2␟name␟guests␟events"
-     in lowercase base32 (guests may be "F" for a whole family; events are digits 1-3).
+     in lowercase base32 (guests may be "F" for "With Family"; events are digits 1-3).
      It rides in the #fragment because the host passes a plain #name through but drops ?query. */
   function b32decode(t){
     var A = "abcdefghijklmnopqrstuvwxyz234567", bits = 0, val = 0, out = [];
@@ -621,13 +621,13 @@ body.opened #next,body.opened #music{visibility:visible}
     var fam = inv.family, g = inv.guests, counted = !!fam || (g > 0 && g < 100);
     $("seatsN").textContent = counted && !fam ? g : "";
     $("seatsN").hidden = !counted || !!fam;
-    $("seatsL").textContent = fam ? "The Whole Family" : g === 1 ? "Guest" : "Guests";
+    $("seatsL").textContent = fam ? "With Family" : g === 1 ? "Guest" : "Guests";
     $("seats").hidden = !counted;
     $("seats").classList.toggle("fam", !!fam);
     var cs = $("curSeats"); cs.textContent = ""; cs.hidden = !counted;
     if (counted){
       var cb = document.createElement("b");
-      if (fam){ cb.textContent = "Whole Family"; cb.className = "fam"; cs.append("Invitation for the ", cb); }
+      if (fam){ cb.textContent = "With Family"; cb.className = "fam"; cs.append("Invitation ", cb); }
       else { cb.textContent = g; cs.append("Invitation for ", cb, g === 1 ? " Guest" : " Guests"); }
     }
 
